@@ -10,6 +10,9 @@ A collection of my CAD models and scripts for 3D printing — mostly parametric
 
 - [**Elevator Door Slider / Hinge**](elevator_door_slider/) — replacement part.
 
+- [**Dowel Brackets**](dowel_bracket/): open-frame wall brackets for a 14.1 mm
+  dowel and lightweight fabric.
+
 ## License
 
 Everything in this repository — all models and scripts — is licensed under
