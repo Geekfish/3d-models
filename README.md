@@ -10,8 +10,6 @@ A collection of my CAD models and scripts for 3D printing — mostly parametric
 
 - [**Elevator Door Slider / Hinge**](elevator_door_slider/) — replacement part.
 
-- [**Spherical Bonbon Ornament**](bonbon_ornament/) — vase-mode ornament with a separate faceted hanger cap.
-
 ## License
 
 Everything in this repository — all models and scripts — is licensed under
