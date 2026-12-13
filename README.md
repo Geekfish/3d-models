@@ -18,6 +18,11 @@ A collection of my CAD models and scripts for 3D printing — mostly parametric
 - [**Microfiber Cloth Station**](microfiber_cloth_station/): a fresh-cloth
   dispenser with a stackable used-cloth bin and rounded, fluted walls.
 
+## Recommended tools
+
+- [**Image Dimension Annotator**](https://imgda.org/): mark two points on a
+  reference photo and label the line with a dimension you already know.
+
 ## SolidCraft skills
 
 Run `npx skills install -a opencode` from the repo root to restore the locked
