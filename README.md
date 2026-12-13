@@ -15,6 +15,9 @@ A collection of my CAD models and scripts for 3D printing — mostly parametric
 - [**Dowel Brackets**](dowel_bracket/): open-frame wall brackets for a 14.1 mm
   dowel and lightweight fabric.
 
+- [**Microfiber Cloth Station**](microfiber_cloth_station/): a fresh-cloth
+  dispenser with a stackable used-cloth bin and rounded, fluted walls.
+
 ## License
 
 Everything in this repository — all models and scripts — is licensed under
