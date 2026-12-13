@@ -24,6 +24,12 @@ Run `npx skills install -a opencode` from the repo root to restore the locked
 editing and checking skills. The 3D-printing skill is included in
 [`.opencode/skills/`](.opencode/skills/) with a fix for its upstream YAML.
 
+Run `npx skills check` regularly from the repo root, for example when starting
+a new model. If updates are available, run
+`npx skills update -p solidcraft-editing solidcraft-checking`, then review and
+commit the changes to [`skills-lock.json`](skills-lock.json).
+See [TODO.md](TODO.md) for switching the patched 3D-printing skill to the lock file.
+
 ## License
 
 The models and scripts are licensed under **CC BY-SA 4.0**
