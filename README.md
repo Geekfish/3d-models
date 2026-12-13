@@ -18,7 +18,15 @@ A collection of my CAD models and scripts for 3D printing — mostly parametric
 - [**Microfiber Cloth Station**](microfiber_cloth_station/): a fresh-cloth
   dispenser with a stackable used-cloth bin and rounded, fluted walls.
 
+## SolidCraft skills
+
+Run `npx skills install -a opencode` from the repo root to restore the locked
+editing and checking skills. The 3D-printing skill is included in
+[`.opencode/skills/`](.opencode/skills/) with a fix for its upstream YAML.
+
 ## License
 
-Everything in this repository — all models and scripts — is licensed under
-**CC BY-SA 4.0** (Attribution–ShareAlike). See [`LICENSE`](LICENSE) for details.
+The models and scripts are licensed under **CC BY-SA 4.0**
+(Attribution–ShareAlike). See [`LICENSE`](LICENSE) for details.
+The included SolidCraft skill has
+[separate licence terms](.opencode/skills/solidcraft-3d-print-dfm/NOTICE).

@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "solidcraft-checking": {
+      "commit": "8e0bd42eda3feed95cc12783a91e20960412a76a",
+      "computedHash": "6a97e6ba9486ae799fc8a7d7e426895cffd6414f44af97c8cbedeb9ac3594be0",
+      "skillPath": "skills/solidcraft-checking/SKILL.md",
+      "source": "randomonkey05/SolidCraft-Agent-Skills",
+      "sourceType": "github"
+    },
+    "solidcraft-editing": {
+      "commit": "8e0bd42eda3feed95cc12783a91e20960412a76a",
+      "computedHash": "6ae38278e6750290177eb0aa547c53408926cb0cf637ca0579d34be1ae7fed15",
+      "skillPath": "skills/solidcraft-editing/SKILL.md",
+      "source": "randomonkey05/SolidCraft-Agent-Skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,3 +1,5 @@
 *.DS_Store
 */priv/*
 */renders/*
+/.agents/skills/solidcraft-checking/
+/.agents/skills/solidcraft-editing/

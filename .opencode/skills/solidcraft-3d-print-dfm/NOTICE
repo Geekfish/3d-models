@@ -1,0 +1,8 @@
+This skill comes from SolidCraft-Agent-Skills, under Apache-2.0 (see LICENSE).
+Source: https://github.com/randomonkey05/SolidCraft-Agent-Skills/tree/8e0bd42eda3feed95cc12783a91e20960412a76a/skills/solidcraft-3d-print-dfm
+
+Local modification: quoted the YAML description so skill loaders can parse it.
+
+The table in references/process-limits.md comes from the dfam-check skill in
+text-to-cad, under the MIT License (see LICENSE-MIT).
+Source: https://github.com/earthtojake/text-to-cad/tree/a7cf2c470e345d6b6a2fe373a73e0420ff64ad2a
