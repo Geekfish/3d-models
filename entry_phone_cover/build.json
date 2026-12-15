@@ -1,0 +1,55 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "gap_height", "expression": "198 mm", "comment": "Height of the missing trim. 185–210 mm.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "trim_to_box", "expression": "11 mm", "comment": "Horizontal gap from the box's right edge to the near edge of the trim. 7–16 mm.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "trim_width", "expression": "40 mm", "comment": "Full width of the trim across its face. 35–45 mm.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "jamb_overlap", "expression": "4 mm", "comment": "Horizontal overlap past the far edge of the trim. 3–6 mm.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "jamb_back_gap", "expression": "2.4 mm", "comment": "Distance from the right return tip to the mounting pad plane. 1.6–4 mm.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "box_bottom_inset", "expression": "15 mm", "comment": "Height of the box bottom above the bottom of the trim cut. 10–25 mm.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "box_width", "expression": "52.26 mm", "comment": "Maximum width of the junction-box lid. 48–56 mm.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "box_height", "expression": "76.54 mm", "comment": "Maximum height of the junction-box lid. 72–82 mm.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "cover_depth", "expression": "10.1 mm", "comment": "Depth from the front face to the magnet pads, before the wall plates. 10–20 mm.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "box_clearance", "expression": "2 mm", "comment": "Clearance around the lid on each covered side. 1.5–3 mm.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "trim_overlap", "expression": "14 mm", "comment": "Overlap beyond the top of the trim cut. 3–18 mm.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "bottom_overlap", "expression": "5 mm", "comment": "Extra cover below the cut and cable bend. 4–9 mm.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "face_thickness", "expression": "2.4 mm", "comment": "Face thickness. 2–3.2 mm."}},
+    {"command": "parameters.add", "params": {"name": "left_inset", "expression": "2 mm", "comment": "Distance from box left edge to cover left edge. 1–4 mm."}},
+    {"command": "parameters.add", "params": {"name": "seam", "expression": "0.4 mm", "comment": "Space between the independently removable panels. 0.3–0.8 mm."}},
+    {"command": "parameters.add", "params": {"name": "pad_width", "expression": "12 mm", "comment": "Mounting pad width. 10–12 mm."}},
+    {"command": "parameters.add", "params": {"name": "pad_length", "expression": "24 mm", "comment": "Mounting pad length. 20–24 mm."}},
+    {"command": "parameters.add", "params": {"name": "right_edge", "expression": "box_width + trim_to_box + trim_width + jamb_overlap"}},
+    {"command": "parameters.add", "params": {"name": "jamb_return_x", "expression": "right_edge - 1.6 mm"}},
+    {"command": "parameters.add", "params": {"name": "jamb_return_rise", "expression": "cover_depth - face_thickness - jamb_back_gap"}},
+    {"command": "parameters.add", "params": {"name": "bottom_edge", "expression": "gap_height + bottom_overlap"}},
+    {"command": "parameters.add", "params": {"name": "box_bottom", "expression": "gap_height - box_bottom_inset"}},
+    {"command": "parameters.add", "params": {"name": "split_at", "expression": "box_bottom - box_height - box_clearance"}},
+    {"command": "parameters.add", "params": {"name": "notch_right", "expression": "box_width + box_clearance"}},
+    {"command": "parameters.add", "params": {"name": "pad_rise", "expression": "cover_depth - face_thickness"}},
+
+    {"command": "solid.box", "params": {"name": "Upper cable shield", "body_name": "Upper cover", "corner": ["left_inset", "-trim_overlap", 0], "length": "right_edge - left_inset", "width": "split_at + trim_overlap", "height": "face_thickness", "operation": "new"}},
+    {"command": "solid.box", "params": {"name": "Lower trim shield", "body_name": "Lower cover", "corner": ["left_inset", "split_at + seam", 0], "length": "right_edge - left_inset", "width": "bottom_edge - split_at - seam", "height": "face_thickness", "operation": "new"}},
+    {"command": "solid.box", "params": {"name": "Junction-box lid clearance", "corner": ["left_inset - 1 mm", "split_at - 1 mm", -1], "length": "notch_right - left_inset + 1 mm", "width": "box_height + 2 * box_clearance + 1 mm", "height": "face_thickness + 2 mm", "operation": "cut", "targets": ["Lower cover"]}},
+
+    {"command": "solid.box", "params": {"name": "Upper left return", "corner": ["left_inset", "2 mm - trim_overlap", "face_thickness - 1 mm"], "length": "1.6 mm", "width": "split_at + trim_overlap - 4 mm", "height": "pad_rise + 1 mm", "operation": "join", "targets": ["Upper cover"]}},
+    {"command": "solid.box", "params": {"name": "Upper top fastener pad", "corner": ["left_inset + 5 mm", 13, "face_thickness - 1 mm"], "length": "pad_width", "width": "pad_length", "height": "pad_rise + 1 mm", "operation": "join", "targets": ["Upper cover"]}},
+    {"command": "solid.box", "params": {"name": "Upper bottom fastener pad", "corner": ["left_inset + 5 mm", "split_at - pad_length - 12 mm", "face_thickness - 1 mm"], "length": "pad_width", "width": "pad_length", "height": "pad_rise + 1 mm", "operation": "join", "targets": ["Upper cover"]}},
+    {"command": "solid.box", "params": {"name": "Lower top fastener pad", "corner": ["notch_right + 3 mm", "split_at + 10 mm", "face_thickness - 1 mm"], "length": "pad_width", "width": "pad_length", "height": "pad_rise + 1 mm", "operation": "join", "targets": ["Lower cover"]}},
+    {"command": "solid.box", "params": {"name": "Lower bottom fastener pad", "corner": ["notch_right + 3 mm", "box_bottom - pad_length - 10 mm", "face_thickness - 1 mm"], "length": "pad_width", "width": "pad_length", "height": "pad_rise + 1 mm", "operation": "join", "targets": ["Lower cover"]}},
+
+    {"command": "solid.chamfer", "params": {"name": "Upper outer edge bevel", "body": "Upper cover", "edges": [[2, 50, 0], [54.63, -14, 0], [107.26, 50, 0]], "distance": 0.4}},
+    {"command": "solid.chamfer", "params": {"name": "Lower outer edge bevel", "body": "Lower cover", "edges": [[2, 194, 0], [54.63, 203, 0], [107.26, 150, 0]], "distance": 0.4}},
+
+    {"command": "parameters.add", "params": {"name": "magnet_bore", "expression": "6.15 mm", "comment": "Pocket diameter for a 6 mm disc. Tune within 5.9–6.5 mm for the printer.", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "magnet_seat_depth", "expression": "2.1 mm", "comment": "Pocket depth for a 2 mm disc. 1.9–2.5 mm.", "favorite": true}},
+    {"command": "solid.cylinder", "params": {"name": "Upper top magnet pocket", "base": ["left_inset + 5 mm + pad_width/2", "13 mm + pad_length/2", "cover_depth - magnet_seat_depth"], "diameter": "magnet_bore", "height": "magnet_seat_depth + 1 mm", "operation": "cut", "targets": ["Upper cover"]}},
+    {"command": "solid.cylinder", "params": {"name": "Upper bottom magnet pocket", "base": ["left_inset + 5 mm + pad_width/2", "split_at - 12 mm - pad_length/2", "cover_depth - magnet_seat_depth"], "diameter": "magnet_bore", "height": "magnet_seat_depth + 1 mm", "operation": "cut", "targets": ["Upper cover"]}},
+    {"command": "solid.cylinder", "params": {"name": "Lower top magnet pocket", "base": ["notch_right + 3 mm + pad_width/2", "split_at + 10 mm + pad_length/2", "cover_depth - magnet_seat_depth"], "diameter": "magnet_bore", "height": "magnet_seat_depth + 1 mm", "operation": "cut", "targets": ["Lower cover"]}},
+    {"command": "solid.cylinder", "params": {"name": "Lower bottom magnet pocket", "base": ["notch_right + 3 mm + pad_width/2", "box_bottom - 10 mm - pad_length/2", "cover_depth - magnet_seat_depth"], "diameter": "magnet_bore", "height": "magnet_seat_depth + 1 mm", "operation": "cut", "targets": ["Lower cover"]}},
+
+    {"command": "solid.box", "params": {"name": "Upper jamb return", "corner": ["jamb_return_x", "-trim_overlap", "face_thickness - 1 mm"], "length": "1.6 mm", "width": "split_at + trim_overlap", "height": "jamb_return_rise + 1 mm", "operation": "join", "targets": ["Upper cover"]}},
+    {"command": "solid.box", "params": {"name": "Lower jamb return", "corner": ["jamb_return_x", "split_at + seam", "face_thickness - 1 mm"], "length": "1.6 mm", "width": "bottom_edge - split_at - seam", "height": "jamb_return_rise + 1 mm", "operation": "join", "targets": ["Lower cover"]}},
+
+    {"command": "body.print_face", "params": {"body": "Upper cover", "point": [46, 50, 0]}},
+    {"command": "body.print_face", "params": {"body": "Lower cover", "point": [72, 150, 0]}}
+  ]
+}

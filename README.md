@@ -18,6 +18,9 @@ A collection of my CAD models and scripts for 3D printing — mostly parametric
 - [**Microfiber Cloth Station**](microfiber_cloth_station/): a fresh-cloth
   dispenser with a stackable used-cloth bin and rounded, fluted walls.
 
+- [**Entry Phone Cover**](entry_phone_cover/): removable panels that hide
+  exposed cable and damaged door trim around a junction box.
+
 ## Recommended tools
 
 - [**Image Dimension Annotator**](https://imgda.org/): mark two points on a
